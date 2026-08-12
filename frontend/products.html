@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Coffee Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: #FFD700;
+            color: #8B4513;
+            font-weight: bold;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-add {
+            background: #8B4513;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #8B4513;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid #8B4513;
+            color: #8B4513;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #8B4513;
+            color: white;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(45deg, #D2691E, #F4A460);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #8B4513;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #8B4513;
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #8B4513;
+            background: white;
+            color: #8B4513;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background: #8B4513;
+            color: white;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            padding: 0.3rem;
+            font-size: 1rem;
+        }
+
+        /* Loading and Empty States */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state h3 {
+            color: #8B4513;
+            margin-bottom: 1rem;
+        }
+
+        /* Cart Count */
+        .cart-count {
+            background: #FFD700;
+            color: #8B4513;
+            border-radius: 50%;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .filters {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .product-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">☕ Coffee Shop</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="auth-section">
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-secondary">Login</a>
+                    <a href="register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <div class="user-info">
+                    <span class="user-name"></span>
+                    <a href="cart.html" class="btn btn-secondary">Cart (<span class="cart-count">0</span>)</a>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="page-title">Our Menu</h1>
+            <p class="page-subtitle">Discover our carefully crafted selection of premium coffee and fresh pastries</p>
+
+            <div class="filters">
+                <button class="filter-btn active" data-category="all">All Items</button>
+                <button class="filter-btn" data-category="coffee">Coffee</button>
+                <button class="filter-btn" data-category="pastry">Pastries</button>
+                <button class="filter-btn" data-category="featured">Featured</button>
+            </div>
+
+            <div id="products-container">
+                <div class="loading">
+                    <p>Loading menu items...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Coffee Shop. All rights reserved. | 📍 123 Main Street | ☎️ (555) 123-4567 | ✉️ info@coffeeshop.com</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentProducts = [];
+        let currentCategory = 'all';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            loadProducts();
+            updateCartCount();
+            setupFilters();
+        });
+
+        // Check authentication status
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('../backend/login.php?action=check');
+                const result = await response.json();
+                
+                if (result.success && result.logged_in) {
+                    showUserInfo(result.user);
+                } else {
+                    showAuthButtons();
+                }
+            } catch (error) {
+                console.error('Error checking auth status:', error);
+                showAuthButtons();
+            }
+        }
+
+        // Show user info when logged in
+        function showUserInfo(user) {
+            document.querySelector('.auth-buttons').style.display = 'none';
+            const userInfo = document.querySelector('.user-info');
+            userInfo.style.display = 'flex';
+            document.querySelector('.user-name').textContent = user.name;
+            
+            // Show admin dashboard link for admins
+            if (user.role === 'admin') {
+                const dashboardLink = document.createElement('a');
+                dashboardLink.href = 'dashboard.html';
+                dashboardLink.className = 'btn btn-primary';
+                dashboardLink.textContent = 'Dashboard';
+                userInfo.insertBefore(dashboardLink, userInfo.lastElementChild);
+            }
+        }
+
+        // Show auth buttons when not logged in
+        function showAuthButtons() {
+            document.querySelector('.auth-buttons').style.display = 'flex';
+            document.querySelector('.user-info').style.display = 'none';
+        }
+
+        // Load all products
+        async function loadProducts() {
+            try {
+                const response = await fetch('../backend/products.php?action=list');
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentProducts = result.products;
+                    displayProducts(currentProducts);
+                } else {
+                    showEmptyState('Unable to load products');
+                }
+            } catch (error) {
+                console.error('Error loading products:', error);
+                showEmptyState('Error loading products');
+            }
+        }
+
+        // Display products
+        function displayProducts(products) {
+            const container = document.getElementById('products-container');
+            
+            if (products.length === 0) {
+                showEmptyState('No products found in this category');
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="products-grid">
+                    ${products.map(product => `
+                        <div class="product-card" data-category="${product.category}">
+                            <div class="product-image">
+                                ☕
+                                ${product.featured ? '<div class="product-badge">Featured</div>' : ''}
+                            </div>
+                            <div class="product-info">
+                                <div class="product-name">${product.name}</div>
+                                <div class="product-description">${product.description}</div>
+                                <div class="product-price">$${product.price}</div>
+                                <div class="product-actions">
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn" onclick="changeQuantity(${product.id}, -1)">-</button>
+                                        <input type="number" class="quantity-input" id="qty-${product.id}" value="1" min="1" max="10">
+                                        <button class="quantity-btn" onclick="changeQuantity(${product.id}, 1)">+</button>
+                                    </div>
+                                    <button class="btn btn-add" onclick="addToCart(${product.id})">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Show empty state
+        function showEmptyState(message) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h3>No Products Found</h3>
+                    <p>${message}</p>
+                    <button class="btn btn-primary" onclick="loadProducts()">Retry</button>
+                </div>
+            `;
+        }
+
+        // Setup category filters
+        function setupFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Filter products
+                    const category = button.dataset.category;
+                    currentCategory = category;
+                    filterProducts(category);
+                });
+            });
+        }
+
+        // Filter products by category
+        async function filterProducts(category) {
+            if (category === 'all') {
+                displayProducts(currentProducts);
+            } else if (category === 'featured') {
+                try {
+                    const response = await fetch('../backend/products.php?action=featured');
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        displayProducts(result.products);
+                    } else {
+                        showEmptyState('Unable to load featured products');
+                    }
+                } catch (error) {
+                    console.error('Error loading featured products:', error);
+                    showEmptyState('Error loading featured products');
+                }
+            } else {
+                try {
+                    const response = await fetch(`backend/products.php?action=category&category=${category}`);
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        displayProducts(result.products);
+                    } else {
+                        showEmptyState(`No products found in ${category} category`);
+                    }
+                } catch (error) {
+                    console.error('Error loading category products:', error);
+                    showEmptyState('Error loading products');
+                }
+            }
+        }
+
+        // Change quantity
+        function changeQuantity(productId, change) {
+            const input = document.getElementById(`qty-${productId}`);
+            let value = parseInt(input.value) + change;
+            
+            if (value < 1) value = 1;
+            if (value > 10) value = 10;
+            
+            input.value = value;
+        }
+
+        // Add to cart
+        async function addToCart(productId) {
+            const quantityInput = document.getElementById(`qty-${productId}`);
+            const quantity = parseInt(quantityInput.value);
+
+            try {
+                const response = await fetch('../backend/cart.php?action=add', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        product_id: productId,
+                        quantity: quantity
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    updateCartCount();
+                    
+                    // Show success feedback
+                    const button = event.target;
+                    const originalText = button.textContent;
+                    button.textContent = 'Added!';
+                    button.style.background = '#2e7d32';
+                    
+                    setTimeout(() => {
+                        button.textContent = originalText;
+                        button.style.background = '#8B4513';
+                    }, 1500);
+                } else {
+                    alert('Error adding item to cart: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                alert('Error adding item to cart');
+            }
+        }
+
+        // Update cart count
+        async function updateCartCount() {
+            try {
+                const response = await fetch('../backend/cart.php?action=count');
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.querySelector('.cart-count').textContent = result.cart_count;
+                }
+            } catch (error) {
+                console.error('Error updating cart count:', error);
+            }
+        }
+
+        // Logout function
+        async function logout() {
+            try {
+                const response = await fetch('../backend/logout.php', {
+                    method: 'POST'
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAuthButtons();
+                    updateCartCount();
+                    alert('Logged out successfully');
+                } else {
+                    alert('Error logging out');
+                }
+            } catch (error) {
+                console.error('Error logging out:', error);
+                alert('Error logging out');
+            }
+        }
+    </script>
+</body>
+</html>
